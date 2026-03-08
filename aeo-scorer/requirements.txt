@@ -1,0 +1,4 @@
+crawl4ai
+extruct
+requests
+beautifulsoup4

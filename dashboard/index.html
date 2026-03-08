@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEO Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="header">
+    <h1>AEO Dashboard</h1>
+    <p id="store-subtitle">AI Engine Optimization — Score Tracker</p>
+  </div>
+
+  <div id="app">
+    <div class="loading">Loading iteration data...</div>
+  </div>
+
+  <script>
+    const DATA_PATH = '../aeo-fixer/logs/iterations.json';
+
+    const DIMENSION_LABELS = {
+      crawlability: 'Crawlability',
+      contentStructure: 'Content Structure',
+      schemaMarkup: 'Schema Markup',
+      urlRecency: 'URL & Recency',
+      thirdPartyMentions: 'Third-Party Mentions',
+      llmsTxt: 'llms.txt',
+    };
+
+    function scoreColor(score) {
+      if (score > 70) return 'green';
+      if (score >= 40) return 'yellow';
+      return 'red';
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function render(data) {
+      const app = document.getElementById('app');
+      const latest = data.iterations[data.iterations.length - 1];
+      const currentScore = latest.scoreAfter;
+
+      if (data.storeName) {
+        document.getElementById('store-subtitle').textContent =
+          `AI Engine Optimization — ${data.storeName}`;
+      }
+
+      app.innerHTML = `
+        <!-- Overall Score -->
+        <div class="card overall-score">
+          <h2>Overall AEO Score</h2>
+          <div class="score-value score-${scoreColor(currentScore)}">${currentScore}</div>
+          <div class="score-label">out of 100 &middot; after ${data.iterations.length} fixes &middot; started at ${data.iterations[0].scoreBefore}</div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="two-col">
+          <div class="card">
+            <h2>Score Over Time</h2>
+            <div class="chart-container">
+              <canvas id="scoreChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Competitor Ranking</h2>
+            <div class="chart-container">
+              <canvas id="competitorChart"></canvas>
+            </div>
+            <div id="competitor-links" class="competitor-links"></div>
+          </div>
+        </div>
+
+        <!-- Dimension Breakdown -->
+        <div class="card">
+          <h2>Dimension Breakdown</h2>
+          <div class="dimensions-grid" id="dimensions-grid"></div>
+        </div>
+
+        <!-- Fix Details (the big new section) -->
+        <div class="card">
+          <h2>What We Changed & Why</h2>
+          <div id="fix-details"></div>
+        </div>
+
+        <!-- Next Recommended Fix -->
+        <div class="callout" id="next-fix"></div>
+      `;
+
+      // --- Dimension cards ---
+      const grid = document.getElementById('dimensions-grid');
+      const dims = latest.dimensions;
+      for (const [key, label] of Object.entries(DIMENSION_LABELS)) {
+        const val = dims[key] ?? 0;
+        const c = scoreColor(val);
+        grid.innerHTML += `
+          <div class="dim-card">
+            <div class="dim-name">${label}</div>
+            <div class="dim-score score-${c}">${val}</div>
+            <div class="dim-bar-track">
+              <div class="dim-bar-fill bar-${c}" style="width: ${val}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // --- Fix detail cards (most recent first) ---
+      const fixDetails = document.getElementById('fix-details');
+      const sorted = [...data.iterations].reverse();
+      for (const it of sorted) {
+        const delta = it.scoreAfter - it.scoreBefore;
+        const sign = delta > 0 ? '+' : '';
+        const deltaClass = delta > 0 ? 'delta-positive' : delta < 0 ? 'delta-negative' : '';
+
+        fixDetails.innerHTML += `
+          <div class="fix-card">
+            <div class="fix-card-header">
+              <div class="fix-card-number">#${it.iteration}</div>
+              <div class="fix-card-title">${it.fixApplied}</div>
+              <div class="fix-card-delta ${deltaClass}">${sign}${delta} points</div>
+            </div>
+
+            ${it.whatIsThis ? `
+            <div class="fix-explainer">
+              <div class="fix-explainer-section">
+                <div class="fix-explainer-label">What is this?</div>
+                <div class="fix-explainer-text">${it.whatIsThis}</div>
+              </div>
+              <div class="fix-explainer-section">
+                <div class="fix-explainer-label">Why it matters for AI visibility</div>
+                <div class="fix-explainer-text">${it.whyItMatters}</div>
+              </div>
+            </div>
+
+            <div class="fix-diff">
+              <div class="fix-diff-panel fix-diff-before">
+                <div class="fix-diff-label">${it.before.label}</div>
+                <pre class="fix-diff-code">${escapeHtml(it.before.content)}</pre>
+              </div>
+              <div class="fix-diff-arrow">→</div>
+              <div class="fix-diff-panel fix-diff-after">
+                <div class="fix-diff-label">${it.after.label}</div>
+                <pre class="fix-diff-code">${escapeHtml(it.after.content)}</pre>
+              </div>
+            </div>
+
+            <div class="fix-impact">${it.impact}</div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // --- Competitor links ---
+      if (data.competitors && data.competitors.length) {
+        const linksEl = document.getElementById('competitor-links');
+        const nonYou = data.competitors.filter(c => !c.isYou);
+        linksEl.innerHTML = '<div class="competitor-links-title">Visit competitors:</div>' +
+          nonYou.map(c =>
+            `<a href="${c.url}" target="_blank" class="competitor-link">${c.name} (${c.score})</a>`
+          ).join('');
+      }
+
+      // --- Next fix ---
+      const fixEl = document.getElementById('next-fix');
+      if (data.nextRecommendedFix) {
+        const nf = data.nextRecommendedFix;
+        fixEl.innerHTML = `
+          <h2>Next Recommended Fix</h2>
+          <div class="callout-title">${nf.title}</div>
+          <div class="callout-body">${nf.description}</div>
+          ${nf.expectedImpact ? `<span class="callout-impact">Expected impact: ${nf.expectedImpact}</span>` : ''}
+        `;
+      } else {
+        fixEl.style.display = 'none';
+      }
+
+      // --- Score over time chart ---
+      const labels = ['Start', ...data.iterations.map(i => `Fix ${i.iteration}`)];
+      const scores = [data.iterations[0].scoreBefore, ...data.iterations.map(i => i.scoreAfter)];
+
+      new Chart(document.getElementById('scoreChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'AEO Score',
+            data: scores,
+            borderColor: '#5c6ac4',
+            backgroundColor: 'rgba(92, 106, 196, 0.08)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 6,
+            pointBackgroundColor: '#5c6ac4',
+            borderWidth: 2.5,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 100, ticks: { stepSize: 20 } },
+          },
+          plugins: {
+            legend: { display: false },
+          },
+        },
+      });
+
+      // --- Competitor chart ---
+      if (data.competitors && data.competitors.length) {
+        const comp = [...data.competitors].sort((a, b) => b.score - a.score);
+        new Chart(document.getElementById('competitorChart'), {
+          type: 'bar',
+          data: {
+            labels: comp.map(c => c.name),
+            datasets: [{
+              label: 'AEO Score',
+              data: comp.map(c => c.score),
+              backgroundColor: comp.map(c =>
+                c.isYou ? '#5c6ac4' : '#d4d5d9'
+              ),
+              borderRadius: 6,
+              barThickness: 24,
+            }],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { min: 0, max: 100, ticks: { stepSize: 20 } },
+            },
+            plugins: {
+              legend: { display: false },
+            },
+          },
+        });
+      }
+    }
+
+    // --- Load data ---
+    fetch(DATA_PATH)
+      .then(res => {
+        if (!res.ok) throw new Error(`Could not load ${DATA_PATH} (${res.status})`);
+        return res.json();
+      })
+      .then(render)
+      .catch(err => {
+        document.getElementById('app').innerHTML =
+          `<div class="error-msg">Failed to load data: ${err.message}<br><small>Make sure <code>${DATA_PATH}</code> exists.</small></div>`;
+      });
+  </script>
+
+</body>
+</html>

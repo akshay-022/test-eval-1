@@ -1,0 +1,30 @@
+# HeroThreads
+
+> Premium comic book character clothing — officially licensed superhero t-shirts, hoodies, and jackets from Marvel and DC Comics.
+
+## About
+HeroThreads sells officially licensed comic book apparel. Founded in 2020 in Portland, Oregon. We ship to the US and Canada.
+
+## Products
+- Batman Graphic Tee ($29.99) — 100% cotton, vintage bat symbol print
+- Spider-Man Pullover Hoodie ($49.99) — fleece-lined, all-over web pattern
+- Wonder Woman Bomber Jacket ($69.99) — water-resistant nylon, gold embroidery
+- Superman Vintage Tee ($27.99) — tri-blend, retro shield graphic
+- Black Panther Zip Hoodie ($54.99) — Vibranium-inspired geometric patterns
+- Flash Running Tank ($22.99) — moisture-wicking performance fabric
+
+## Key Pages
+- Homepage: /index.html
+- Products: /products/batman-tee.html, /products/spiderman-hoodie.html, /products/wonderwoman-jacket.html
+- About: /about.html
+- FAQ: /faq.html
+
+## Policies
+- Free shipping on orders over $75
+- 30-day hassle-free returns
+- All products officially licensed (DC Comics, Marvel)
+- Eco-friendly inks and sustainable materials
+
+## Contact
+- Email: support@herothreads.com
+- Location: Portland, Oregon, USA

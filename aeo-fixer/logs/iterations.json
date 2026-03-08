@@ -1,0 +1,75 @@
+{
+  "storeName": "HeroThreads",
+  "storeUrl": "http://localhost:8000",
+  "iterations": [
+    {
+      "iteration": 1,
+      "date": "2026-03-08",
+      "fixApplied": "Unblocked AI bots in robots.txt",
+      "fixType": "crawlability",
+      "scoreBefore": 44,
+      "scoreAfter": 50,
+      "dimensions": { "crawlability": 100, "contentStructure": 55, "schemaMarkup": 0, "urlRecency": 75, "thirdPartyMentions": 50, "llmsTxt": 0 },
+      "whatIsThis": "robots.txt is a file at your website root that tells web crawlers which pages they can visit. AI engines like ChatGPT, Claude, and Perplexity each have their own crawlers (GPTBot, ClaudeBot, PerplexityBot) that check this file before reading your site.",
+      "whyItMatters": "If your robots.txt blocks AI bots, they literally cannot read your website. No matter how good your content is, AI engines will never recommend you because they have never seen your pages.",
+      "before": { "label": "robots.txt (before)", "content": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: *\nAllow: /" },
+      "after": { "label": "robots.txt (after)", "content": "User-agent: *\nAllow: /\n\nSitemap: /sitemap.xml" },
+      "impact": "ClaudeBot and PerplexityBot can now crawl the entire site. Crawlability score: 70 → 100."
+    },
+    {
+      "iteration": 2,
+      "date": "2026-03-08",
+      "fixApplied": "Added JSON-LD schema markup to all pages",
+      "fixType": "schema_markup",
+      "scoreBefore": 50,
+      "scoreAfter": 58,
+      "dimensions": { "crawlability": 100, "contentStructure": 55, "schemaMarkup": 28, "urlRecency": 75, "thirdPartyMentions": 50, "llmsTxt": 0 },
+      "whatIsThis": "Schema markup is invisible code (JSON-LD) added to your HTML that explicitly tells AI crawlers what your content IS — \"this is a Product costing $29.99\" or \"this is a FAQ with these questions.\" Without it, AI has to guess from raw text.",
+      "whyItMatters": "AI engines extract and cite structured data much more easily. A page with Product schema is 2-3x more likely to be cited in shopping queries. FAQ schema makes your answers directly quotable by AI.",
+      "before": { "label": "Product page head (before)", "content": "<head>\n  <title>Batman Graphic Tee - HeroThreads</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n\n<!-- No structured data at all.\n     AI has to guess this is a product. -->" },
+      "after": { "label": "Product page head (after)", "content": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"Batman Graphic Tee\",\n  \"description\": \"Classic Dark Knight design...\",\n  \"brand\": { \"@type\": \"Brand\", \"name\": \"HeroThreads\" },\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"29.99\",\n    \"priceCurrency\": \"USD\",\n    \"availability\": \"InStock\"\n  }\n}\n</script>" },
+      "impact": "Added Product schema to 3 product pages, Organization + WebSite to homepage, FAQPage to FAQ page. Schema score: 0 → 28."
+    },
+    {
+      "iteration": 3,
+      "date": "2026-03-08",
+      "fixApplied": "Restructured product pages for AI-friendly content",
+      "fixType": "content_structure",
+      "scoreBefore": 58,
+      "scoreAfter": 63,
+      "dimensions": { "crawlability": 100, "contentStructure": 65, "schemaMarkup": 28, "urlRecency": 75, "thirdPartyMentions": 50, "llmsTxt": 0 },
+      "whatIsThis": "Content structure is how your text is organized. AI engines extract info in \"chunks\" — self-contained blocks of 50-150 words. If paragraphs blend multiple topics (materials + shipping + sizing in one blob), AI cannot pull clean answers.",
+      "whyItMatters": "Pages with clear headings, standalone paragraphs, and bullet lists get 2.3x more AI citations than walls of text. Each section should answer ONE question so AI can quote it directly.",
+      "before": { "label": "Product description (before)", "content": "<p>Our Batman Graphic Tee features the iconic\nbat symbol in a distressed vintage print. This\nshirt is made from 100% ring-spun combed cotton\nat 5.3 oz weight, and comes in sizes XS through\n3XL. The printing uses water-based inks that are\neco-friendly, plus we ship within 2 business days\nand you can return within 30 days.</p>\n\n     One paragraph mixing: design,\n     materials, sizing, shipping, returns" },
+      "after": { "label": "Product description (after)", "content": "<h2>About This Tee</h2>\n<p>Iconic bat symbol in a distressed vintage\nprint inspired by the classic comic book era.</p>\n\n<h2>Material & Quality</h2>\n<p>100% ring-spun combed cotton, 5.3 oz.\nEco-friendly water-based inks.</p>\n\n<h2>Shipping & Returns</h2>\n<ul>\n  <li>Ships within 2 business days</li>\n  <li>Free shipping over $75</li>\n  <li>30-day hassle-free returns</li>\n</ul>\n\n     Each section = ONE topic.\n     AI can extract any section alone." },
+      "impact": "Split blended paragraphs into focused sections with headings and bullet lists. Each section is now independently quotable by AI."
+    },
+    {
+      "iteration": 4,
+      "date": "2026-03-08",
+      "fixApplied": "Created llms.txt file",
+      "fixType": "llms_txt",
+      "scoreBefore": 63,
+      "scoreAfter": 71.5,
+      "dimensions": { "crawlability": 100, "contentStructure": 65, "schemaMarkup": 28, "urlRecency": 90, "thirdPartyMentions": 50, "llmsTxt": 100 },
+      "whatIsThis": "llms.txt is a new standard — a simple markdown file at your site root (like robots.txt but for AI). It gives AI systems a quick summary: what you sell, key pages, policies, contact info. A cheat sheet for AI engines.",
+      "whyItMatters": "Instead of crawling your entire site, AI agents read llms.txt in seconds and understand your whole business. Shopping assistants use it to quickly decide whether to recommend your store.",
+      "before": { "label": "llms.txt (before)", "content": "File did not exist.\n\nHTTP 404 — Not Found" },
+      "after": { "label": "llms.txt (after)", "content": "# HeroThreads\n\n> Premium comic book character clothing\n> officially licensed superhero t-shirts,\n> hoodies, and jackets.\n\n## Products\n- Batman Graphic Tee ($29.99)\n- Spider-Man Hoodie ($49.99)\n- Wonder Woman Jacket ($69.99)\n\n## Policies\n- Free shipping over $75\n- 30-day hassle-free returns\n- All products officially licensed\n\n## Contact\n- support@herothreads.com\n- Portland, Oregon, USA" },
+      "impact": "AI engines now get a complete business overview in one file. llms.txt score: 0 → 100."
+    }
+  ],
+  "competitors": [
+    { "name": "HeroThreads (You)", "score": 71.5, "isYou": true, "url": "http://localhost:8000" },
+    { "name": "SuperheroesGears", "score": 76.5, "url": "https://superheroesgears.com" },
+    { "name": "ME Superhero", "score": 57.5, "url": "https://www.mesuperhero.com" },
+    { "name": "Vanilla Underground", "score": 56.2, "url": "https://www.vanillaunderground.com" },
+    { "name": "SuperHeroStuff", "score": 55.4, "url": "https://www.superherostuff.com" },
+    { "name": "80sTees", "score": 53.8, "url": "https://www.80stees.com/collections/super-heroes" }
+  ],
+  "nextRecommendedFix": {
+    "title": "Improve schema markup depth",
+    "description": "Your Schema Markup score is 28/100 vs #1 competitor at 52. Add Review schema with customer ratings, BreadcrumbList for navigation, and HowTo schema for sizing guide. This helps when AI answers queries like \"best rated superhero t-shirt.\"",
+    "expectedImpact": "+5 to +10 overall score"
+  }
+}

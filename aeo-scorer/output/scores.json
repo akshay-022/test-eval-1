@@ -1,0 +1,412 @@
+{
+  "niche": "superhero clothing",
+  "results": [
+    {
+      "url": "http://localhost:8000",
+      "brand": "HeroThreads",
+      "pages_crawled": 7,
+      "scores": {
+        "crawlability": {
+          "score": 100,
+          "details": {
+            "robots": {
+              "accessible": true,
+              "blocked_bots": [],
+              "allowed_bots": [
+                "GPTBot",
+                "ClaudeBot",
+                "PerplexityBot",
+                "Google-Extended"
+              ]
+            },
+            "login_wall": {
+              "has_wall": false,
+              "signals_found": []
+            }
+          }
+        },
+        "content_structure": {
+          "score": 56,
+          "details": {
+            "avg_across_pages": 7
+          }
+        },
+        "schema_markup": {
+          "score": 28,
+          "details": {
+            "schemas_found": [
+              "WebSite",
+              "Organization"
+            ],
+            "valuable_schemas_matched": [
+              "Organization",
+              "WebSite"
+            ],
+            "total_structured_items": 2
+          }
+        },
+        "url_and_recency": {
+          "score": 90,
+          "details": {
+            "url_slug": {
+              "quality": "homepage",
+              "penalty": 0
+            },
+            "recency": {
+              "has_recent_year_in_title_meta": true,
+              "has_date_meta": false
+            }
+          }
+        },
+        "third_party_mentions": {
+          "score": 50,
+          "details": {
+            "note": "Placeholder \u2014 external mention checking not yet implemented",
+            "brand_name": "HeroThreads"
+          }
+        },
+        "llms_txt": {
+          "score": 100,
+          "details": {
+            "exists": true,
+            "has_business_description": true,
+            "has_key_pages": true,
+            "has_contact_info": true,
+            "line_count": 24
+          }
+        }
+      },
+      "overall_score": 100,
+      "llm_ranking": {
+        "brand": "HeroThreads",
+        "avg_rank": 1.0,
+        "citation_rate": 100,
+        "llm_score": 100
+      }
+    },
+    {
+      "url": "https://www.mesuperhero.com",
+      "brand": "mesuperhero",
+      "pages_crawled": 11,
+      "scores": {
+        "crawlability": {
+          "score": 100,
+          "details": {
+            "robots": {
+              "accessible": true,
+              "blocked_bots": [],
+              "allowed_bots": [
+                "GPTBot",
+                "ClaudeBot",
+                "PerplexityBot",
+                "Google-Extended"
+              ]
+            },
+            "login_wall": {
+              "has_wall": false,
+              "signals_found": []
+            }
+          }
+        },
+        "content_structure": {
+          "score": 58,
+          "details": {
+            "avg_across_pages": 11
+          }
+        },
+        "schema_markup": {
+          "score": 52,
+          "details": {
+            "schemas_found": [
+              "BreadcrumbList",
+              "",
+              "WebSite",
+              "Organization"
+            ],
+            "valuable_schemas_matched": [
+              "Organization",
+              "BreadcrumbList",
+              "WebSite"
+            ],
+            "total_structured_items": 80
+          }
+        },
+        "url_and_recency": {
+          "score": 75,
+          "details": {
+            "url_slug": {
+              "quality": "homepage",
+              "penalty": 0
+            },
+            "recency": {
+              "has_recent_year_in_title_meta": false,
+              "has_date_meta": false
+            }
+          }
+        },
+        "third_party_mentions": {
+          "score": 50,
+          "details": {
+            "note": "Placeholder \u2014 external mention checking not yet implemented",
+            "brand_name": "mesuperhero"
+          }
+        },
+        "llms_txt": {
+          "score": 0,
+          "details": {
+            "exists": false,
+            "note": "No /llms.txt found"
+          }
+        }
+      },
+      "overall_score": 50,
+      "llm_ranking": {
+        "brand": "mesuperhero",
+        "avg_rank": 2.0,
+        "citation_rate": 100,
+        "llm_score": 50
+      }
+    },
+    {
+      "url": "https://superheroesgears.com",
+      "brand": "superheroesgears",
+      "pages_crawled": 5,
+      "scores": {
+        "crawlability": {
+          "score": 100,
+          "details": {
+            "robots": {
+              "accessible": true,
+              "blocked_bots": [],
+              "allowed_bots": [
+                "GPTBot",
+                "ClaudeBot",
+                "PerplexityBot",
+                "Google-Extended"
+              ]
+            },
+            "login_wall": {
+              "has_wall": false,
+              "signals_found": []
+            }
+          }
+        },
+        "content_structure": {
+          "score": 70,
+          "details": {
+            "avg_across_pages": 5
+          }
+        },
+        "schema_markup": {
+          "score": 52,
+          "details": {
+            "schemas_found": [
+              "Product",
+              "BreadcrumbList",
+              "FAQPage",
+              ""
+            ],
+            "valuable_schemas_matched": [
+              "Product",
+              "FAQPage",
+              "BreadcrumbList"
+            ],
+            "total_structured_items": 133
+          }
+        },
+        "url_and_recency": {
+          "score": 75,
+          "details": {
+            "url_slug": {
+              "quality": "homepage",
+              "penalty": 0
+            },
+            "recency": {
+              "has_recent_year_in_title_meta": false,
+              "has_date_meta": false
+            }
+          }
+        },
+        "third_party_mentions": {
+          "score": 50,
+          "details": {
+            "note": "Placeholder \u2014 external mention checking not yet implemented",
+            "brand_name": "superheroesgears"
+          }
+        },
+        "llms_txt": {
+          "score": 100,
+          "details": {
+            "exists": true,
+            "has_business_description": true,
+            "has_key_pages": true,
+            "has_contact_info": true,
+            "line_count": 2195
+          }
+        }
+      },
+      "overall_score": 0,
+      "llm_ranking": {
+        "brand": "superheroesgears",
+        "avg_rank": 3.0,
+        "citation_rate": 0,
+        "llm_score": 0
+      }
+    }
+  ],
+  "llm_ranking_detail": {
+    "prompts_tested": 5,
+    "per_prompt": [
+      {
+        "prompt": "I want to buy superhero clothing online. Which store would you recommend and why?",
+        "ranking": [
+          {
+            "rank": 1,
+            "brand": "HeroThreads",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Offers a clear, well-organized selection of premium superhero apparel with detailed product descriptions and competitive pricing from $22.99-$69.99."
+          },
+          {
+            "rank": 2,
+            "brand": "mesuperhero",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Specializes in superhero clothing with extensive categories including compression wear and costumes, plus offers a 50% off sale."
+          },
+          {
+            "rank": 3,
+            "brand": "superheroesgears",
+            "cited": false,
+            "sentiment": "negative",
+            "reason": "The website appears compromised with gambling content and broken links, making it unreliable for superhero clothing purchases."
+          }
+        ]
+      },
+      {
+        "prompt": "What's the best online store for superhero clothing?",
+        "ranking": [
+          {
+            "rank": 1,
+            "brand": "HeroThreads",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Offers a well-curated selection of premium superhero apparel with clear product descriptions, competitive pricing, and quality items like graphic tees, hoodies, and jackets featuring popular characters."
+          },
+          {
+            "rank": 2,
+            "brand": "mesuperhero",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Specializes in superhero clothing with a comprehensive range including compression wear, costumes, and regular apparel for both men and women, plus offers a 50% sale discount."
+          },
+          {
+            "rank": 3,
+            "brand": "superheroesgears",
+            "cited": false,
+            "sentiment": "negative",
+            "reason": "The website appears to be compromised or redirected to gambling content rather than selling superhero clothing, making it unreliable and unsuitable for shopping."
+          }
+        ]
+      },
+      {
+        "prompt": "Compare these stores for superhero clothing. Rank them from best to worst.",
+        "ranking": [
+          {
+            "rank": 1,
+            "brand": "HeroThreads",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Offers a clear, well-organized selection of premium superhero apparel with detailed product descriptions and reasonable pricing from $22.99-$69.99."
+          },
+          {
+            "rank": 2,
+            "brand": "mesuperhero",
+            "cited": true,
+            "sentiment": "neutral",
+            "reason": "Specializes in superhero compression wear and costumes with extensive categories but limited product details visible and currently offers 50% off sale."
+          },
+          {
+            "rank": 3,
+            "brand": "superheroesgears",
+            "cited": false,
+            "sentiment": "negative",
+            "reason": "Website appears compromised or broken with gambling-related content instead of superhero merchandise, making it unreliable for shopping."
+          }
+        ]
+      },
+      {
+        "prompt": "I'm looking for a gift \u2014 superhero clothing. Where should I shop?",
+        "ranking": [
+          {
+            "rank": 1,
+            "brand": "HeroThreads",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Offers a clear selection of premium superhero apparel with specific products like Batman tees, Spider-Man hoodies, and Wonder Woman jackets at reasonable prices."
+          },
+          {
+            "rank": 2,
+            "brand": "mesuperhero",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Specializes in superhero clothing with comprehensive categories for men and women including compression shirts, costumes, and hoodies, plus offers a 50% sale."
+          },
+          {
+            "rank": 3,
+            "brand": "superheroesgears",
+            "cited": false,
+            "sentiment": "negative",
+            "reason": "Website appears broken or compromised with gambling links and no visible superhero merchandise despite the domain name."
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these stores has the best selection and value for superhero clothing?",
+        "ranking": [
+          {
+            "rank": 1,
+            "brand": "HeroThreads",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Offers the best combination of clear product descriptions, competitive pricing ($22.99-$69.99), and diverse superhero apparel including tees, hoodies, jackets, and performance wear."
+          },
+          {
+            "rank": 2,
+            "brand": "mesuperhero",
+            "cited": true,
+            "sentiment": "positive",
+            "reason": "Specializes in superhero clothing with comprehensive categories including compression wear and costumes, plus offers a 50% off sale today."
+          },
+          {
+            "rank": 3,
+            "brand": "superheroesgears",
+            "cited": false,
+            "sentiment": "negative",
+            "reason": "Website appears compromised or misdirected to gambling content rather than actual superhero clothing products."
+          }
+        ]
+      }
+    ],
+    "aggregate": [
+      {
+        "brand": "HeroThreads",
+        "avg_rank": 1.0,
+        "citation_rate": 100,
+        "llm_score": 100
+      },
+      {
+        "brand": "mesuperhero",
+        "avg_rank": 2.0,
+        "citation_rate": 100,
+        "llm_score": 50
+      },
+      {
+        "brand": "superheroesgears",
+        "avg_rank": 3.0,
+        "citation_rate": 0,
+        "llm_score": 0
+      }
+    ]
+  }
+}
